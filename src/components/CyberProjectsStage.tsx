@@ -21,6 +21,13 @@ export type Project = {
   image: string;
   position?: string;
   tags: string[];
+  /** Versión cuadrada para las tarjetas cyber. */
+  cardImage?: string;
+  /** Sitio público del proyecto. */
+  link?: string;
+  highlights?: string[];
+  /** Capturas reales. Sin galería, el proyecto se muestra como ejemplo. */
+  gallery?: { src: string; label: string; alt: string }[];
 };
 
 type Props = {
@@ -31,7 +38,7 @@ type Props = {
 
 function imageVariables(project: Project): CSSProperties {
   return {
-    "--art": `url("${project.image}")`,
+    "--art": `url("${project.cardImage ?? project.image}")`,
     "--art-position": project.position || "center",
   } as CSSProperties;
 }

@@ -842,6 +842,21 @@
     brightness(0.88);
 }
 
+/* Sombra superior: mantiene legibles los rótulos sobre capturas claras. */
+
+.panelImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(4, 8, 20, 0.82),
+      rgba(4, 8, 20, 0.5) 14%,
+      transparent 30%
+    );
+}
+
 .panel1 .panelImage {
   inset: 0 0 0 37%;
 }
@@ -978,6 +993,23 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   overflow: hidden;
+}
+
+/* Las tarjetas inferiores son más bajas: el texto entra completo en 3 líneas. */
+
+.panel3 .panelDescription,
+.panel4 .panelDescription {
+  flex-shrink: 0;
+  -webkit-line-clamp: 3;
+  margin-bottom: 9px;
+}
+
+@media (min-width: 801px) {
+  .panel3 .panelBody,
+  .panel4 .panelBody {
+    top: 46px;
+    bottom: 17px;
+  }
 }
 
 .panelTags {

@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import CyberProjectsStage, {
   type Project,
 } from "./CyberProjectsStage";
@@ -14,10 +15,164 @@ import styles from "./Projects.module.css";
 import motion from "./ProjectsMotion.module.css";
 
 // =============================================
-// PROYECTOS DESTACADOS — DATOS PROVISIONALES
+// PROYECTOS DESTACADOS
+// Imágenes en /public/images/proyectos:
+//   <id>-portada.webp  → vista editorial y ficha
+//   <id>-tarjeta.webp  → tarjeta cyber
+//   <id>-1..3.webp     → galería
 // =============================================
 
 const featuredProjects: Project[] = [
+  {
+    id: "imperio-fit",
+    name: "Imperio Fit",
+    category: "App / Plataforma",
+    subtitle: "El gimnasio, en una sola app.",
+    description:
+      "App de entrenamiento donde cada alumno registra sus series y ve su progreso, y cada profesor planifica sus rutinas.",
+    year: "2026",
+    image: "/images/proyectos/imperio-fit-portada.webp",
+    cardImage: "/images/proyectos/imperio-fit-tarjeta.webp",
+    tags: ["App web", "Plataforma", "UX/UI"],
+    highlights: [
+      "Rutinas asignadas por fecha, con un calendario para cada alumno.",
+      "Registro serie a serie, con el peso sugerido y el de la vez anterior.",
+      "Progreso, récords personales y evolución por ejercicio.",
+      "Vistas propias para alumnos, profesores y administración.",
+      "Se instala en el celular y abre incluso sin señal.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/imperio-fit-1.webp",
+        label: "Entrenar",
+        alt: "Tres pantallas de la app: rutina del día, registro de series y calendario del alumno",
+      },
+      {
+        src: "/images/proyectos/imperio-fit-2.webp",
+        label: "Progreso",
+        alt: "Resumen de avance del alumno y calendario de planificación del profesor",
+      },
+      {
+        src: "/images/proyectos/imperio-fit-3.webp",
+        label: "Gestión",
+        alt: "Panel de administración con la actividad del gimnasio por semana",
+      },
+    ],
+  },
+  {
+    id: "fluye",
+    name: "Fluye",
+    category: "Sitio web / Catálogo",
+    subtitle: "Agua y aire, bien explicados.",
+    description:
+      "Sitio y catálogo para una empresa de tratamiento de agua y aire, ordenado por familia y tipo de espacio.",
+    year: "2026",
+    image: "/images/proyectos/fluye-portada.webp",
+    cardImage: "/images/proyectos/fluye-tarjeta.webp",
+    tags: ["Web", "Catálogo", "Desarrollo"],
+    link: "https://fluye.cl/",
+    highlights: [
+      "Catálogo en seis familias de productos, con una ficha para cada uno.",
+      "Recomendaciones según el espacio: hogar, restaurantes, edificios o industria.",
+      "Testimonios en video de clientes reales.",
+      "Cotización y WhatsApp siempre a mano.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/fluye-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Fluye",
+      },
+      {
+        src: "/images/proyectos/fluye-2.webp",
+        label: "Catálogo",
+        alt: "Productos destacados en el sitio de Fluye",
+      },
+      {
+        src: "/images/proyectos/fluye-3.webp",
+        label: "Soluciones",
+        alt: "Selector de soluciones de Fluye según el tipo de espacio",
+      },
+    ],
+  },
+  {
+    id: "sistemgraf",
+    name: "Sistemgraf",
+    category: "Plataforma / Intranet",
+    subtitle: "Su web, en sus manos.",
+    description:
+      "Panel de administración a medida para que el equipo actualice servicios, blog y contenidos de su web sin tocar código.",
+    year: "2025",
+    image: "/images/proyectos/sistemgraf-portada.webp",
+    cardImage: "/images/proyectos/sistemgraf-tarjeta.webp",
+    tags: ["Plataforma", "Intranet", "A medida"],
+    highlights: [
+      "Servicios y categorías que se editan aquí y aparecen en la web.",
+      "Blog con búsqueda y filtros por sección y estado.",
+      "Gestión del equipo, los usuarios y las descargas.",
+      "Acceso privado con inicio de sesión.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/sistemgraf-1.webp",
+        label: "Servicios",
+        alt: "Administración de servicios en la plataforma de Sistemgraf",
+      },
+      {
+        src: "/images/proyectos/sistemgraf-2.webp",
+        label: "Blog",
+        alt: "Listado de artículos y filtros en la plataforma de Sistemgraf",
+      },
+      {
+        src: "/images/proyectos/sistemgraf-3.webp",
+        label: "Equipo",
+        alt: "Administración de los miembros del equipo de Sistemgraf",
+      },
+    ],
+  },
+  {
+    id: "eurospec",
+    name: "Eurospec",
+    category: "E-commerce",
+    subtitle: "Repuestos alemanes, a un clic.",
+    description:
+      "Tienda online de repuestos para BMW y Mercedes-Benz, con catálogo filtrable por modelo, carrito y pago en línea.",
+    year: "2026",
+    image: "/images/proyectos/eurospec-portada.webp",
+    cardImage: "/images/proyectos/eurospec-tarjeta.webp",
+    tags: ["E-commerce", "Tienda online", "Catálogo"],
+    link: "https://www.eurospec.cl/",
+    highlights: [
+      "Filtros por marca, serie y generación para dar con el repuesto correcto.",
+      "Fichas con precio, stock disponible y número de parte.",
+      "Carrito y pago en línea, con despacho a todo Chile.",
+      "Cotización directa para los repuestos que aún no están publicados.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/eurospec-1.webp",
+        label: "Tienda",
+        alt: "Catálogo de repuestos de Eurospec con filtros por marca y precios",
+      },
+      {
+        src: "/images/proyectos/eurospec-2.webp",
+        label: "Carrito",
+        alt: "Ficha de un amortiguador y carrito de compra abierto en Eurospec",
+      },
+      {
+        src: "/images/proyectos/eurospec-3.webp",
+        label: "Pago",
+        alt: "Página de pago de Eurospec con el resumen del pedido",
+      },
+    ],
+  },
+];
+
+// =============================================
+// OTROS PROYECTOS — DATOS PROVISIONALES
+// =============================================
+
+const otherProjects: Project[] = [
   {
     id: "alba",
     name: "ALBA",
@@ -32,30 +187,6 @@ const featuredProjects: Project[] = [
     tags: ["Software", "Experiencia", "Innovación"],
   },
   {
-    id: "imperio-fit",
-    name: "Imperio Fit",
-    category: "Web / Plataforma",
-    subtitle: "Disciplina que conecta.",
-    description:
-      "Un ecosistema digital para acercar entrenamiento, comunidad y nuevas formas de avanzar.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=85",
-    tags: ["Web", "Plataforma", "Estrategia"],
-  },
-  {
-    id: "fluye",
-    name: "FluYe",
-    category: "Sitio web",
-    subtitle: "Tecnología en movimiento.",
-    description:
-      "Una vitrina digital de productos y soluciones, diseñada para explorar información de forma clara.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85",
-    tags: ["Web", "Catálogo", "Desarrollo"],
-  },
-  {
     id: "rebound-rise",
     name: "Rebound & Rise",
     category: "Web / Comunidad",
@@ -67,13 +198,6 @@ const featuredProjects: Project[] = [
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
     tags: ["Web", "Comunidad", "Contenido"],
   },
-];
-
-// =============================================
-// OTROS PROYECTOS — DATOS PROVISIONALES
-// =============================================
-
-const otherProjects: Project[] = [
   {
     id: "nebula",
     name: "Nébula",
@@ -292,12 +416,12 @@ export default function Projects() {
     if (!mobileEditorial) return;
 
     featuredProjects.forEach((project) => {
-      const image = new Image();
+      const image = new window.Image();
       image.src = project.image;
     });
   }, [mobileEditorial]);
 
-  // ALBA → Imperio Fit → FluYe → Rebound & Rise → ALBA.
+  // Avanza al siguiente proyecto destacado y vuelve al primero.
   useEffect(() => {
     if (!playing) return;
 
@@ -696,9 +820,12 @@ export default function Projects() {
                 <span>{current.category}</span>
               </span>
 
-              <span className={styles.editorialHeroName}>
-                {current.name}
-              </span>
+              {/* Las capturas reales ya muestran la marca. */}
+              {!current.gallery && (
+                <span className={styles.editorialHeroName}>
+                  {current.name}
+                </span>
+              )}
 
               <span className={styles.editorialHeroBottom}>
                 VER PROYECTO{" "}
@@ -739,29 +866,19 @@ export default function Projects() {
               className={styles.editorialThumbnails}
               aria-hidden="true"
             >
-              <div style={imageStyle(current)}>
-                <span>VISIÓN</span>
-              </div>
-
-              <div
-                style={imageStyle(
-                  otherProjects[
-                    (currentProject + 2) % otherProjects.length
-                  ]
-                )}
-              >
-                <span>DETALLES</span>
-              </div>
-
-              <div
-                style={imageStyle(
-                  otherProjects[
-                    (currentProject + 4) % otherProjects.length
-                  ]
-                )}
-              >
-                <span>EXPERIENCIA</span>
-              </div>
+              {current.gallery?.map((shot) => (
+                <div
+                  key={shot.src}
+                  style={
+                    {
+                      "--project-image": `url("${shot.src}")`,
+                      "--project-position": "center top",
+                    } as CSSProperties
+                  }
+                >
+                  <span>{shot.label.toUpperCase()}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -928,13 +1045,17 @@ export default function Projects() {
               </button>
 
               <div
-                className={styles.modalImage}
+                className={`${styles.modalImage} ${
+                  selectedProject.gallery ? styles.modalCover : ""
+                }`}
                 style={imageStyle(selectedProject)}
               />
 
               <div className={styles.modalContent}>
                 <span className={styles.modalEyebrow}>
-                  LUDEN LABS / PROYECTO DE EJEMPLO
+                  {selectedProject.gallery
+                    ? `${selectedProject.category.toUpperCase()} / ${selectedProject.year}`
+                    : "LUDEN LABS / PROYECTO DE EJEMPLO"}
                 </span>
 
                 <h3 id="project-detail-title">
@@ -950,11 +1071,47 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <p className={styles.modalNote}>
-                  Este contenido es provisional. Aquí
-                  agregaremos las imágenes, la información
-                  y los enlaces del proyecto real.
-                </p>
+                {selectedProject.highlights && (
+                  <ul className={styles.modalHighlights}>
+                    {selectedProject.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {selectedProject.link && (
+                  <a
+                    className={styles.modalLink}
+                    href={selectedProject.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    VISITAR SITIO <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+
+                {selectedProject.gallery ? (
+                  <div className={styles.modalGallery}>
+                    {selectedProject.gallery.map((shot) => (
+                      <figure key={shot.src}>
+                        <Image
+                          src={shot.src}
+                          alt={shot.alt}
+                          width={1600}
+                          height={1000}
+                          sizes="(max-width: 680px) 90vw, 620px"
+                        />
+                        <figcaption>{shot.label}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : (
+                  <p className={styles.modalNote}>
+                    Este contenido es provisional. Aquí
+                    agregaremos las imágenes, la información
+                    y los enlaces del proyecto real.
+                  </p>
+                )}
               </div>
             </div>
           </div>,
