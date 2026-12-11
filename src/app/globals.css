@@ -34,6 +34,10 @@ body {
   font-family: var(--font-manrope), Arial, sans-serif;
 }
 
+html[data-luden-theme="editorial"] body {
+  background: #f2efe8;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;

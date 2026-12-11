@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Theme = "cyber" | "editorial";
@@ -21,6 +23,10 @@ function ArrowIcon() {
 }
 
 export default function Navbar() {
+  // En las páginas legales, los enlaces vuelven al inicio.
+  const onHome = usePathname() === "/";
+  const base = onHome ? "" : "/";
+  const Anchor = onHome ? "a" : Link;
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("inicio");
@@ -88,8 +94,8 @@ export default function Navbar() {
       className={["fixed inset-x-0 top-0 z-50", "border-b transition-colors duration-300", headerColors].join(" ")}
     >
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-24 lg:px-12">
-        <a
-          href="#inicio"
+        <Anchor
+          href={`${base}#inicio`}
           onClick={() => setMenuOpen(false)}
           aria-label="Luden Labs, inicio"
           className="flex shrink-0 items-center gap-2 sm:gap-3"
@@ -115,15 +121,15 @@ export default function Navbar() {
               </span>
             </>
           )}
-        </a>
+        </Anchor>
 
         <nav aria-label="Navegación principal" className="hidden items-center gap-8 lg:flex xl:gap-10">
           {navigation.map((item) => {
-            const isActive = item.id === active;
+            const isActive = onHome && item.id === active;
             return (
-              <a
+              <Anchor
                 key={item.id}
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
                 className={editorial
                   ? isActive
@@ -134,15 +140,15 @@ export default function Navbar() {
                     : "py-2 text-sm font-medium text-[#b9c5e1] transition-colors hover:text-white"}
               >
                 {item.label}
-              </a>
+              </Anchor>
             );
           })}
         </nav>
 
         <div className="hidden lg:block">
-          <a href="#contacto" className={cta}>
+          <Anchor href={`${base}#contacto`} className={cta}>
             Hablemos <ArrowIcon />
-          </a>
+          </Anchor>
         </div>
 
         <button
@@ -174,11 +180,11 @@ export default function Navbar() {
       >
         <nav aria-label="Navegación móvil" className="mx-auto flex max-w-[1440px] flex-col px-5 py-5 sm:px-8">
           {navigation.map((item) => {
-            const isActive = item.id === active;
+            const isActive = onHome && item.id === active;
             return (
-              <a
+              <Anchor
                 key={item.id}
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 onClick={() => setMenuOpen(false)}
                 aria-current={isActive ? "location" : undefined}
                 className={editorial
@@ -186,12 +192,12 @@ export default function Navbar() {
                   : `rounded-lg px-3 py-3 text-base ${isActive ? "font-semibold text-[#79ccff]" : "text-[#b9c5e1]"}`}
               >
                 {item.label}
-              </a>
+              </Anchor>
             );
           })}
-          <a href="#contacto" onClick={() => setMenuOpen(false)} className={`${cta} mt-4 self-start`}>
+          <Anchor href={`${base}#contacto`} onClick={() => setMenuOpen(false)} className={`${cta} mt-4 self-start`}>
             Hablemos <ArrowIcon />
-          </a>
+          </Anchor>
         </nav>
       </div>
     </header>

@@ -1,0 +1,131 @@
+/* Selector de estilos flotante. Va aparte de HeroLayout para que
+   usarlo en otras páginas no altere el orden de los estilos del hero. */
+
+.themeSwitch {
+  position: absolute;
+  z-index: 30;
+  right: 48px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  color: #c0cce4;
+  font-size: 12px;
+}
+
+.switchLabel {
+  margin-right: 8px;
+}
+
+.themeSwitch button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #7082b560;
+  border-radius: 999px;
+  background: #080e20;
+  color: #cfdaee;
+  font: inherit;
+  cursor: pointer;
+}
+
+.themeSwitch button[aria-pressed="true"] {
+  border-color: #8aaaff;
+  color: #fff;
+  background: #1b2448;
+}
+
+.themeSwitch button:hover {
+  border-color: #b5caff;
+}
+
+.themeSwitch button:focus-visible {
+  outline: 2px solid #85cfff;
+  outline-offset: 4px;
+}
+
+[data-theme="editorial"] .themeSwitch {
+  color: #665f59;
+}
+
+[data-theme="editorial"] .themeSwitch button {
+  border-color: #b9b1a9;
+  border-radius: 0;
+  background: rgba(245, 241, 233, 0.74);
+  color: #504a45;
+}
+
+[data-theme="editorial"] .themeSwitch button[aria-pressed="true"] {
+  border-color: #5e5751;
+  background: #e6dfd6;
+  color: #2f2b28;
+}
+
+@media (max-width: 767px) {
+  .themeSwitch {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+    gap: 6px;
+  }
+
+  .switchLabel {
+    width: 100%;
+    margin: 0 0 2px;
+    text-align: right;
+  }
+}
+
+/* =========================================================
+   SELECTOR MÁS PEQUEÑO EN MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+  .themeSwitch {
+    position: fixed;
+    z-index: 100;
+    left: auto;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: calc(100% - 28px);
+    min-height: 0;
+    padding: 5px;
+    margin: 0;
+    flex-wrap: nowrap;
+    gap: 4px;
+    border: 1px solid #668ee666;
+    border-radius: 999px;
+    background: rgba(5, 10, 25, 0.92);
+    box-shadow:
+      0 8px 25px #0007,
+      0 0 15px #3667ff25;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .switchLabel {
+    display: none;
+  }
+
+  .themeSwitch button {
+    min-height: 34px;
+    height: 34px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  [data-theme="editorial"] .themeSwitch {
+    border-color: rgba(120, 108, 95, 0.35);
+    background: rgba(245, 241, 233, 0.96);
+    box-shadow: 0 8px 25px #30251d20;
+  }
+
+  [data-theme="editorial"] .themeSwitch button {
+    border-radius: 0;
+  }
+}

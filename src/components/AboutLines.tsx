@@ -6,6 +6,7 @@ import styles from "./About.module.css";
 
 // Cintas de líneas que recorren Nosotros por detrás:
 // nacen detrás de la foto y terminan en el bloque de contacto.
+// Solo se ven en Cyber: Editorial usa PaperLight.
 
 type Point = { x: number; y: number };
 type Sample = Point & { nx: number; ny: number };
@@ -17,8 +18,7 @@ type Ribbon = {
   turns: number;
   speed: number;
   phase: number;
-  cyber: string[];
-  editorial: string[];
+  colors: string[];
 };
 
 const SAMPLES = 96;
@@ -30,8 +30,7 @@ const RIBBONS: Ribbon[] = [
     turns: 5.2,
     speed: 0.26,
     phase: 0.4,
-    cyber: ["#39d5ff", "#2b7bff", "#7a4dff", "#d07bff"],
-    editorial: ["#b7aca0", "#8f809b", "#6f6579", "#b7aca0"],
+    colors: ["#39d5ff", "#2b7bff", "#7a4dff", "#d07bff"],
   },
   {
     lines: 24,
@@ -39,8 +38,7 @@ const RIBBONS: Ribbon[] = [
     turns: 4.4,
     speed: -0.21,
     phase: 2.1,
-    cyber: ["#a45aff", "#5c5bff", "#2589ff", "#62cfff"],
-    editorial: ["#a394ad", "#c0b5a8", "#8f809b", "#b7aca0"],
+    colors: ["#a45aff", "#5c5bff", "#2589ff", "#62cfff"],
   },
   {
     lines: 16,
@@ -48,8 +46,7 @@ const RIBBONS: Ribbon[] = [
     turns: 4.8,
     speed: 0.3,
     phase: 1.2,
-    cyber: ["#2589ff", "#39d5ff", "#7a4dff", "#d07bff"],
-    editorial: ["#b7aca0", "#8f809b", "#a394ad", "#c0b5a8"],
+    colors: ["#2589ff", "#39d5ff", "#7a4dff", "#d07bff"],
   },
 ];
 
@@ -220,15 +217,14 @@ export default function AboutLines() {
     }
 
     function drawRibbon(
-      { ctx, width, time, reveal, editorial }: Frame,
+      { ctx, width, time, reveal }: Frame,
       ribbon: Ribbon,
       spine: Sample[]
     ) {
-      const colors = editorial ? ribbon.editorial : ribbon.cyber;
       const gradient = ctx.createLinearGradient(0, 0, width, 0);
 
-      colors.forEach((color, i) =>
-        gradient.addColorStop(i / (colors.length - 1), color)
+      ribbon.colors.forEach((color, i) =>
+        gradient.addColorStop(i / (ribbon.colors.length - 1), color)
       );
 
       ctx.strokeStyle = gradient;
@@ -264,26 +260,20 @@ export default function AboutLines() {
         }
 
         // Brillo ancho solo en las líneas principales.
-        if (accent && !editorial) {
+        if (accent) {
           ctx.globalAlpha = 0.1;
           ctx.lineWidth = 8;
           ctx.stroke();
         }
 
-        ctx.globalAlpha = editorial
-          ? accent
-            ? 0.72
-            : 0.34
-          : accent
-            ? 0.85
-            : 0.3;
+        ctx.globalAlpha = accent ? 0.85 : 0.3;
         ctx.lineWidth = accent ? 1.35 : 0.8;
         ctx.stroke();
       }
     }
 
     function drawPulse(
-      { ctx, width, time, reveal, editorial }: Frame,
+      { ctx, width, time, reveal }: Frame,
       pulse: (typeof PULSES)[number]
     ) {
       const ribbon = RIBBONS[pulse.ribbon];
@@ -293,28 +283,6 @@ export default function AboutLines() {
       if (u > reveal) return;
 
       const head = place(ribbon, spine, pulse.line, u, time, width);
-
-      if (editorial) {
-        // Perla, igual que los satélites del inicio.
-        const pearl = ctx.createRadialGradient(
-          head.x - 2,
-          head.y - 2.4,
-          0.4,
-          head.x,
-          head.y,
-          6
-        );
-        pearl.addColorStop(0, "#fffef8");
-        pearl.addColorStop(0.35, "#d9d0dc");
-        pearl.addColorStop(1, "#83768a");
-
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = pearl;
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-        return;
-      }
 
       // Sin remate redondo: los tramos sumados dejarían puntos.
       ctx.lineCap = "butt";
@@ -386,9 +354,7 @@ export default function AboutLines() {
           (pointer.target - pointer.strength) * 0.09;
 
         frame.ctx.lineCap = "round";
-        frame.ctx.globalCompositeOperation = frame.editorial
-          ? "source-over"
-          : "lighter";
+        frame.ctx.globalCompositeOperation = "lighter";
 
         RIBBONS.forEach((ribbon, i) =>
           drawRibbon(frame, ribbon, spines[i])

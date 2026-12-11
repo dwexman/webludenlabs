@@ -1339,13 +1339,13 @@
 
 :global(html[data-luden-theme="editorial"]) .section {
   --ink: #182542;
-  --muted: #636d80;
+  --muted: #566075;
   --accent: #6e70d9;
   --accent2: #8281de;
   --line: rgba(38, 49, 87, .14);
 
   color: var(--ink);
-  background: #f2f0e9;
+  background: transparent;
 }
 
 /* Ocultar elementos cyber */

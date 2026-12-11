@@ -9,7 +9,7 @@ export type TeamPhoto = { src: string; alt: string };
 
 const TAU = Math.PI * 2;
 
-// Órbitas bajas: con la foto puesta cruzan a la altura
+// Órbitas (solo en Cyber). Van bajas: con la foto puesta cruzan a la altura
 // del cuerpo y no pasan por encima de las caras.
 const ORBITS = [
   {
@@ -18,8 +18,7 @@ const ORBITS = [
     roll: -0.2,
     speed: 0.5,
     phase: 0.6,
-    cyber: "#65baff",
-    editorial: "#94869e",
+    color: "#65baff",
   },
   {
     radius: 0.565,
@@ -27,8 +26,7 @@ const ORBITS = [
     roll: 0.17,
     speed: -0.36,
     phase: 3.4,
-    cyber: "#b68aff",
-    editorial: "#b0a497",
+    color: "#b68aff",
   },
 ];
 
@@ -36,13 +34,13 @@ const ORBITS = [
 const OVERSCAN = 1.5;
 
 function drawOrbits(frame: Frame, front: boolean) {
-  const { ctx, width, height, time, reveal, editorial } = frame;
+  const { ctx, width, height, time, reveal } = frame;
   const frameWidth = width / OVERSCAN;
   const cx = width / 2;
   const cy = height * 0.655;
 
   for (const orbit of ORBITS) {
-    const color = editorial ? orbit.editorial : orbit.cyber;
+    const { color } = orbit;
     const rx = frameWidth * orbit.radius;
     const ry = rx * (orbit.flat + Math.sin(time * 0.35 + orbit.phase) * 0.045);
     const roll = orbit.roll + Math.sin(time * 0.22 + orbit.phase) * 0.05;
@@ -62,7 +60,7 @@ function drawOrbits(frame: Frame, front: boolean) {
       ctx.stroke();
     };
 
-    if (!editorial) stroke(front ? 0.16 : 0.07, 9);
+    stroke(front ? 0.16 : 0.07, 9);
     stroke(front ? 0.95 : 0.45, front ? 2.2 : 1.4);
 
     const angle = (((time * orbit.speed + orbit.phase) % TAU) + TAU) % TAU;
@@ -82,14 +80,14 @@ function drawOrbits(frame: Frame, front: boolean) {
         y,
         size
       );
-      ball.addColorStop(0, editorial ? "#fffef8" : "#effaff");
-      ball.addColorStop(0.2, editorial ? "#ece7dd" : "#84caff");
-      ball.addColorStop(0.5, editorial ? "#b9adc0" : "#143d8b");
+      ball.addColorStop(0, "#effaff");
+      ball.addColorStop(0.2, "#84caff");
+      ball.addColorStop(0.5, "#143d8b");
       ball.addColorStop(1, color);
 
       ctx.globalAlpha = 1;
       ctx.shadowColor = color;
-      ctx.shadowBlur = editorial ? 3 : 18;
+      ctx.shadowBlur = 18;
       ctx.fillStyle = ball;
       ctx.beginPath();
       ctx.arc(x, y, size, 0, TAU);
@@ -191,12 +189,7 @@ export default function TeamFrame({ photo }: { photo: TeamPhoto | null }) {
 
           <span className={styles.sheen} aria-hidden="true" />
 
-          <div
-            className={`${styles.photoCaption} ${
-              photo ? styles.onPhoto : ""
-            }`}
-            aria-hidden="true"
-          >
+          <div className={styles.photoCaption} aria-hidden="true">
             <span>LUDEN LABS</span>
             <span>SANTIAGO — CHILE</span>
           </div>

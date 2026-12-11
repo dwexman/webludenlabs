@@ -10,7 +10,6 @@ export type Frame = {
   time: number;
   /** Entrada: pasa de 0 a 1 la primera vez que se ve. */
   reveal: number;
-  editorial: boolean;
 };
 
 type Options = {
@@ -52,9 +51,6 @@ export function runCanvas({
       ? 1
       : Math.min(1, shown / revealSeconds);
 
-    const editorial =
-      document.documentElement.dataset.ludenTheme === "editorial";
-
     draw(
       contexts.map((ctx) => {
         ctx!.clearRect(0, 0, width, height);
@@ -65,7 +61,6 @@ export function runCanvas({
           height,
           time,
           reveal: 1 - Math.pow(1 - progress, 3),
-          editorial,
         };
       })
     );

@@ -1,0 +1,434 @@
+/* =========================================================
+   LUDEN LABS - FOOTER
+   Base cyber. El tema editorial está al final.
+========================================================= */
+
+.footer {
+  --text: #f1f6ff;
+  --link: #a9d6ff;
+  --accent: #6cc6ff;
+  --veil: #020308d9;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  /* Abajo queda espacio para el selector de estilos flotante. */
+  padding: 92px 0 112px;
+
+  border-top: 1px solid #4f7de04d;
+  color: var(--text);
+}
+
+.container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 20px;
+
+  width: min(1320px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+/* MARCA */
+
+.brand {
+  position: relative;
+  align-self: center;
+  padding-right: 24px;
+}
+
+/* Sombra suave: separa el texto de los trazos del fondo. */
+
+.brand::before,
+.rights::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px -18px;
+
+  background: var(--veil);
+  filter: blur(16px);
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.name {
+  margin: 0;
+
+  color: #8cd5ff;
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.name span {
+  color: #bd85ff;
+}
+
+.intro {
+  max-width: 330px;
+  margin: 18px 0 0;
+
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* PANELES */
+
+.panel {
+  --edge-a: #39d5ff;
+  --edge-b: #2b6bff;
+  --edge-c: #7a4dff;
+  --cut: 18px;
+
+  position: relative;
+  isolation: isolate;
+  padding: 24px 24px 16px;
+
+  filter: drop-shadow(0 0 16px #2c6bff4d);
+  transition: filter 260ms ease;
+}
+
+div.panel {
+  --edge-a: #d08aff;
+  --edge-b: #8a52ff;
+  --edge-c: #4b6bff;
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+.panel::before {
+  inset: 0;
+  background: linear-gradient(130deg, var(--edge-a), var(--edge-b) 45%, var(--edge-c));
+}
+
+.panel::after {
+  inset: 1.5px;
+
+  background:
+    linear-gradient(115deg, transparent 12%, #9dd8ff14 26%, #9dd8ff24 29%, transparent 38%),
+    radial-gradient(ellipse at 0 0, #1456c466, transparent 70%),
+    linear-gradient(150deg, #0a1a42, #070f28 60%, #0b0a24);
+}
+
+.panel:hover {
+  filter: drop-shadow(0 0 26px #3f7bff8c);
+}
+
+/* Títulos: letra de marca, blancos, con ícono y línea de luz. */
+
+.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  margin: 0 0 8px;
+  padding-bottom: 15px;
+
+  background: linear-gradient(90deg, var(--edge-a), var(--edge-b) 45%, transparent) bottom / 100% 2px no-repeat;
+
+  color: #fff;
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.panel h2 svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--edge-a);
+  filter: drop-shadow(0 0 6px var(--edge-b));
+}
+
+/* Enlaces: celestes, con flecha que avanza al pasar por encima. */
+
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+
+  color: var(--link);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  transition: color 180ms ease;
+}
+
+.panel a svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  opacity: 0.7;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.panel a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--edge-a);
+  text-underline-offset: 5px;
+}
+
+.panel a:hover svg {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.panel a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.rights {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 26px 0 0;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+@media (max-width: 1180px) {
+  .container {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    margin-bottom: 16px;
+  }
+
+  .intro {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 860px) {
+  .footer {
+    padding: 64px 0 116px;
+  }
+
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: calc(100% - 40px);
+  }
+
+  .brand {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel a,
+  .panel a svg {
+    transition: none;
+  }
+
+  .panel a:hover svg {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   EDITORIAL
+   Una hoja impresa: columnas, líneas finas y serif.
+========================================================= */
+
+:global(html[data-luden-theme="editorial"]) .footer {
+  --text: #28252c;
+  --link: #66407f;
+  --accent: #62536b;
+
+  padding-top: 72px;
+  border-top: 0;
+  background: transparent;
+}
+
+:global(html[data-luden-theme="editorial"]) .container {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+  gap: 0;
+  padding: 52px 52px 30px;
+
+  border: 1px solid #c9beb3;
+  background: linear-gradient(150deg, #fffdf8, #f6f1e9);
+  box-shadow: 22px 30px 60px rgba(65, 55, 46, 0.16);
+}
+
+:global(html[data-luden-theme="editorial"]) .brand {
+  align-self: start;
+  padding-right: 48px;
+}
+
+:global(html[data-luden-theme="editorial"]) .brand::before,
+:global(html[data-luden-theme="editorial"]) .rights::before,
+:global(html[data-luden-theme="editorial"]) .logo,
+:global(html[data-luden-theme="editorial"]) .panel::before,
+:global(html[data-luden-theme="editorial"]) .panel::after,
+:global(html[data-luden-theme="editorial"]) .panel svg {
+  display: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .name {
+  color: #2b2830;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-transform: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .name span {
+  color: #826f8d;
+  font-style: italic;
+  font-weight: 400;
+}
+
+:global(html[data-luden-theme="editorial"]) .intro {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+:global(html[data-luden-theme="editorial"]) .panel {
+  padding: 0 28px 6px;
+  border-left: 1px solid #cdc3b9;
+  filter: none;
+}
+
+:global(html[data-luden-theme="editorial"]) nav.panel:last-of-type {
+  padding-right: 0;
+}
+
+:global(html[data-luden-theme="editorial"]) .panel h2 {
+  margin: 0 0 14px;
+  padding: 0;
+
+  background: none;
+  color: #28252c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+:global(html[data-luden-theme="editorial"]) .panel li {
+  border-top: 1px solid #ddd4ca;
+}
+
+:global(html[data-luden-theme="editorial"]) .panel a {
+  min-height: 46px;
+  transition:
+    color 180ms ease,
+    padding 180ms ease;
+}
+
+:global(html[data-luden-theme="editorial"]) .panel a:hover {
+  padding-left: 8px;
+  color: #28252c;
+  text-decoration-color: #826f8d;
+}
+
+:global(html[data-luden-theme="editorial"]) .rights {
+  justify-self: stretch;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid #55505a;
+}
+
+@media (max-width: 1180px) {
+  :global(html[data-luden-theme="editorial"]) .container {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1.1fr);
+    padding: 44px 36px 28px;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .brand {
+    margin-bottom: 40px;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .panel {
+    padding-inline: 22px;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .brand + .panel {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  :global(html[data-luden-theme="editorial"]) .container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding: 36px 24px 26px;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .brand {
+    margin-bottom: 0;
+    padding-right: 0;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .panel {
+    padding: 0;
+    border-left: 0;
+  }
+
+  :global(html[data-luden-theme="editorial"]) .rights {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-luden-theme="editorial"]) .panel a {
+    transition: none;
+  }
+}

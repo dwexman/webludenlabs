@@ -1499,7 +1499,7 @@
 ========================================================= */
 
 :global(html[data-luden-theme="editorial"]) .section {
-  --background: #f2f0e9;
+  --background: transparent;
   --text: #282832;
   --muted: #63616b;
   --focus: #77687b;
@@ -1592,7 +1592,7 @@
   border-radius: 0;
   clip-path: none;
 
-  background: #f2f0e9;
+  background: transparent;
   box-shadow: none;
 }
 

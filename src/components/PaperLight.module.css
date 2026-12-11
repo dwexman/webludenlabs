@@ -1,0 +1,96 @@
+.light {
+  display: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .light {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  height: 100lvh;
+
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+
+  background: #f2efe8;
+}
+
+/* La mueve el scroll (PaperLight.tsx). */
+
+.slide {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Ventana de cristales proyectada en diagonal. */
+
+.window {
+  position: absolute;
+  top: -120px;
+  right: -40px;
+  width: 760px;
+  height: 900px;
+
+  background:
+    linear-gradient(90deg, transparent 47.5%, #ece7de 48% 52%, transparent 52.5%),
+    repeating-linear-gradient(180deg, #fffefa 0 205px, #ece7de 211px 226px, #fffefa 232px);
+
+  filter: blur(9px);
+  transform: rotate(11deg) skewX(-24deg);
+  animation: paperDrift 26s ease-in-out infinite alternate;
+}
+
+/* Rama desenfocada, como la sombra de una planta. */
+
+.branch {
+  position: absolute;
+  top: -50px;
+  right: 60px;
+  width: 620px;
+
+  color: #57495f;
+  opacity: 0.17;
+  filter: blur(7px);
+
+  transform-origin: 0 100%;
+  animation: paperSway 9s ease-in-out infinite alternate;
+}
+
+@keyframes paperDrift {
+  from {
+    transform: translateX(-46px) rotate(11deg) skewX(-24deg);
+  }
+
+  to {
+    transform: translateX(46px) rotate(11deg) skewX(-21deg);
+  }
+}
+
+@keyframes paperSway {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  to {
+    transform: rotate(5deg) translateY(10px);
+  }
+}
+
+@media (max-width: 900px) {
+  .window {
+    right: -260px;
+  }
+
+  .branch {
+    right: -150px;
+    width: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .branch {
+    animation: none;
+  }
+}

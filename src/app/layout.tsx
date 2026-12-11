@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Orbitron } from "next/font/google";
 
+import PaperLight from "@/components/PaperLight";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -34,9 +35,11 @@ export default function RootLayout({
   return (
     <html
       lang="es"
+      data-scroll-behavior="smooth"
       className={`${manrope.variable} ${orbitron.variable}`}
     >
       <body className="antialiased">
+        <PaperLight />
         {children}
       </body>
     </html>

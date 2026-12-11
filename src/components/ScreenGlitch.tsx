@@ -19,6 +19,10 @@ export type ScreenGlitchHandle = {
 type Props = {
   theme: HeroTheme;
   onThemeChange: (theme: HeroTheme) => void;
+  /** Elemento que debe estar a la vista para animar. */
+  hostId?: string;
+  /** Alternar los estilos solo, sin que nadie pulse nada. */
+  auto?: boolean;
 };
 
 type RGB = readonly [number, number, number];
@@ -92,7 +96,7 @@ const ScreenGlitch = forwardRef<
   ScreenGlitchHandle,
   Props
 >(function ScreenGlitch(
-  { theme, onThemeChange },
+  { theme, onThemeChange, hostId = "inicio", auto = true },
   forwardedRef,
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -146,7 +150,7 @@ const ScreenGlitch = forwardRef<
   useEffect(() => {
     const canvasElement = canvasRef.current;
     const heroElement =
-      document.getElementById("inicio");
+      document.getElementById(hostId);
 
     const context =
       canvasElement?.getContext("2d");
@@ -665,7 +669,7 @@ const ScreenGlitch = forwardRef<
     function scheduleNextTransition() {
       window.clearTimeout(timerId);
 
-      if (!canAnimate() || running) {
+      if (!auto || !canAnimate() || running) {
         return;
       }
 
@@ -825,7 +829,7 @@ const ScreenGlitch = forwardRef<
         handleMotionPreferenceChange,
       );
     };
-  }, [portalTarget]);
+  }, [portalTarget, hostId, auto]);
 
   // ========================================
   // CANVAS SOBRE TODA LA PANTALLA
