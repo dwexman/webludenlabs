@@ -1,16 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Theme = "cyber" | "editorial";
 
 const navigation = [
-  { label: "Inicio", href: "#inicio", enabled: true },
-  { label: "Servicios", href: "#servicios", enabled: false },
-  { label: "Proyectos", href: "#proyectos", enabled: false },
-  { label: "Nosotros", href: "#nosotros", enabled: false },
+  { label: "Inicio", id: "inicio" },
+  { label: "Servicios", id: "servicios" },
+  { label: "Proyectos", id: "proyectos" },
+  { label: "Nosotros", id: "nosotros" },
 ];
 
 function ArrowIcon() {
@@ -24,14 +23,29 @@ function ArrowIcon() {
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("inicio");
   const [theme, setTheme] = useState<Theme>("cyber");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const updateScroll = () => setScrolled(window.scrollY > 20);
+    const updateScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      // Marca la última sección que ya pasó el 40 % de la pantalla.
+      const line = window.innerHeight * 0.4;
+      const current = navigation.findLast(({ id }) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= line;
+      });
+      setActive(current?.id ?? "inicio");
+    };
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateScroll);
+    window.addEventListener("resize", updateScroll);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -65,7 +79,7 @@ export default function Navbar() {
       : "border-white/10 bg-black/25 backdrop-blur-sm";
 
   const cta = editorial
-    ? "inline-flex items-center justify-center gap-4 rounded-none border border-[#39333c] bg-[#39333c] px-7 py-3 text-sm font-semibold text-[#f8f5ef] transition-colors hover:bg-[#62536b] disabled:cursor-default"
+    ? "inline-flex items-center justify-center gap-4 rounded-none border border-[#39333c] bg-[#39333c] px-7 py-3 text-sm font-semibold text-[#f8f5ef] transition-colors hover:bg-[#62536b]"
     : "neon-button";
 
   return (
@@ -74,7 +88,7 @@ export default function Navbar() {
       className={["fixed inset-x-0 top-0 z-50", "border-b transition-colors duration-300", headerColors].join(" ")}
     >
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-24 lg:px-12">
-        <Link
+        <a
           href="#inicio"
           onClick={() => setMenuOpen(false)}
           aria-label="Luden Labs, inicio"
@@ -101,39 +115,34 @@ export default function Navbar() {
               </span>
             </>
           )}
-        </Link>
+        </a>
 
         <nav aria-label="Navegación principal" className="hidden items-center gap-8 lg:flex xl:gap-10">
-          {navigation.map((item) =>
-            item.enabled ? (
-              <Link
-                key={item.label}
-                href={item.href}
-                aria-current="page"
+          {navigation.map((item) => {
+            const isActive = item.id === active;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? "location" : undefined}
                 className={editorial
-                  ? "border-b border-[#413847] py-2 text-sm font-semibold text-[#28252c]"
-                  : "navbar-active py-2 text-sm font-semibold text-white"}
+                  ? isActive
+                    ? "border-b border-[#413847] py-2 text-sm font-semibold text-[#28252c]"
+                    : "border-b border-transparent py-2 text-sm font-medium text-[#777078] transition-colors hover:text-[#28252c]"
+                  : isActive
+                    ? "navbar-active py-2 text-sm font-semibold text-white"
+                    : "py-2 text-sm font-medium text-[#b9c5e1] transition-colors hover:text-white"}
               >
                 {item.label}
-              </Link>
-            ) : (
-              <span
-                key={item.label}
-                aria-disabled="true"
-                className={editorial
-                  ? "cursor-default py-2 text-sm font-medium text-[#777078]"
-                  : "cursor-default py-2 text-sm font-medium text-[#b9c5e1]"}
-              >
-                {item.label}
-              </span>
-            ),
-          )}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden lg:block">
-          <button type="button" disabled className={cta}>
+          <a href="#contacto" className={cta}>
             Hablemos <ArrowIcon />
-          </button>
+          </a>
         </div>
 
         <button
@@ -164,34 +173,25 @@ export default function Navbar() {
           : "border-t border-white/10 bg-[#040817] lg:hidden"}
       >
         <nav aria-label="Navegación móvil" className="mx-auto flex max-w-[1440px] flex-col px-5 py-5 sm:px-8">
-          {navigation.map((item) =>
-            item.enabled ? (
-              <Link
-                key={item.label}
-                href={item.href}
+          {navigation.map((item) => {
+            const isActive = item.id === active;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
                 onClick={() => setMenuOpen(false)}
-                aria-current="page"
+                aria-current={isActive ? "location" : undefined}
                 className={editorial
-                  ? "rounded-none px-3 py-3 text-base font-semibold text-[#342b39]"
-                  : "rounded-lg px-3 py-3 text-base font-semibold text-[#79ccff]"}
+                  ? `rounded-none px-3 py-3 text-base ${isActive ? "font-semibold text-[#342b39]" : "text-[#777078]"}`
+                  : `rounded-lg px-3 py-3 text-base ${isActive ? "font-semibold text-[#79ccff]" : "text-[#b9c5e1]"}`}
               >
                 {item.label}
-              </Link>
-            ) : (
-              <span
-                key={item.label}
-                aria-disabled="true"
-                className={editorial
-                  ? "cursor-default px-3 py-3 text-base text-[#777078]"
-                  : "cursor-default rounded-lg px-3 py-3 text-base text-[#b9c5e1]"}
-              >
-                {item.label}
-              </span>
-            ),
-          )}
-          <button type="button" disabled className={`${cta} mt-4 self-start`}>
+              </a>
+            );
+          })}
+          <a href="#contacto" onClick={() => setMenuOpen(false)} className={`${cta} mt-4 self-start`}>
             Hablemos <ArrowIcon />
-          </button>
+          </a>
         </nav>
       </div>
     </header>

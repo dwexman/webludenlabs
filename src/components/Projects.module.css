@@ -928,6 +928,8 @@
   position: relative;
 
   flex: 0 0 calc((100% - 70px) / 6);
+  display: flex;
+  flex-direction: column;
   min-width: 0;
 
   text-align: left;
@@ -958,6 +960,7 @@
 
 .miniImage {
   display: block;
+  flex: 0 0 auto;
 
   height: 126px;
   width: 100%;
@@ -989,6 +992,7 @@
 
 .miniCardBottom {
   position: relative;
+  flex: 1 0 auto;
   z-index: 1;
 
   min-height: 64px;
@@ -1003,6 +1007,10 @@
   background: #071129;
 }
 
+.miniCardBottom > span:first-child {
+  min-width: 0;
+}
+
 .miniCardBottom strong {
   display: block;
 
@@ -1010,10 +1018,6 @@
     400 20px/1.1
     Georgia,
     serif;
-
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .miniCardBottom small {

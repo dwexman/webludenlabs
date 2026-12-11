@@ -41,23 +41,21 @@ function HeroActions({
 }) {
   return (
     <div className={`${styles.actions} ${className}`}>
-      <button
-        type="button"
-        disabled
+      <a
+        href="#contacto"
         className={`${styles.button} ${styles.primary}`}
       >
         <span>Comencemos un proyecto</span>
         <ArrowIcon />
-      </button>
+      </a>
 
-      <button
-        type="button"
-        disabled
+      <a
+        href="#proyectos"
         className={`${styles.button} ${styles.secondary}`}
       >
         <span>Ver proyectos</span>
         <ArrowIcon />
-      </button>
+      </a>
     </div>
   );
 }

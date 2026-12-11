@@ -1,0 +1,802 @@
+/* =========================================================
+   LUDEN LABS - NOSOTROS Y CONTACTO
+   Base cyber. El tema editorial está al final.
+========================================================= */
+
+.section {
+  --text: #dceaff;
+  --muted: #a4b5d4;
+  --accent: #45a8ff;
+  --line: rgba(103, 153, 253, 0.28);
+  --veil: rgba(3, 5, 13, 0.9);
+  --glint: #8fd8ff;
+
+  position: relative;
+  overflow: hidden;
+  padding: 95px 0 120px;
+
+  background: #03050d;
+  color: var(--text);
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 12% 35%, #0b4fb52e, transparent 42%),
+    radial-gradient(ellipse at 90% 85%, #5b2bb426, transparent 42%);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(1320px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.19em;
+}
+
+.signature {
+  color: #8fa1c4;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 92px);
+  margin-top: 34px;
+}
+
+/* =========================================================
+   FOTO
+========================================================= */
+
+@property --about-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.stage {
+  /* Posición del cursor sobre el marco, de -0.5 a 0.5. */
+  --px: 0;
+  --py: 0;
+
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.ghosts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ghosts g {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ghosts rect {
+  display: none;
+}
+
+.ghostFar {
+  stroke: #7b5cff;
+  stroke-opacity: 0.4;
+  transform: translate(
+      calc(26px + var(--px) * -56px),
+      calc(24px + var(--py) * -56px)
+    )
+    rotate(3deg);
+}
+
+.ghostNear {
+  stroke: #45a8ff;
+  stroke-opacity: 0.5;
+  transform: translate(
+      calc(-14px + var(--px) * -28px),
+      calc(-12px + var(--py) * -28px)
+    )
+    rotate(-2deg);
+}
+
+/* Sobresale del marco: 1.5 coincide con OVERSCAN en TeamFrame. */
+
+.orbit {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  pointer-events: none;
+}
+
+.orbitFront {
+  z-index: 2;
+}
+
+.photo {
+  --cut: 22px;
+
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  transform: perspective(1100px) rotateY(calc(var(--px) * 13deg))
+    rotateX(calc(var(--py) * -11deg));
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Resplandor aparte: no se recalcula con el borde animado. */
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  box-shadow: 0 0 46px 10px #2c6bff66;
+}
+
+.photo::before,
+.photoInner {
+  position: absolute;
+
+  clip-path: polygon(
+    0 var(--cut),
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+/* Borde con una luz que recorre el contorno. */
+
+.photo::before {
+  content: "";
+  inset: 0;
+
+  background: conic-gradient(
+    from var(--about-angle),
+    #2f5fe0 0deg,
+    #8a61ff 70deg,
+    #2f5fe0 150deg,
+    #3a8dff 235deg,
+    #bdf2ff 300deg,
+    #ffffff 318deg,
+    #62cfff 330deg,
+    #2f5fe0 360deg
+  );
+
+  animation: aboutTurn 9s linear infinite;
+}
+
+.photoInner {
+  inset: 2px;
+  background: #050918;
+}
+
+.photoImage {
+  object-fit: cover;
+}
+
+.photoEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+
+  background:
+    linear-gradient(#3265cf24 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, #3265cf24 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse at 50% 42%, #2450c48f, transparent 60%),
+    radial-gradient(ellipse at 85% 100%, #6a2bd066, transparent 55%),
+    #050918;
+}
+
+.photoLogo {
+  width: 74%;
+  height: auto;
+  margin-top: -14%;
+
+  mix-blend-mode: screen;
+
+  transform: translate(calc(var(--px) * 26px), calc(var(--py) * 26px));
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Reflejo que sigue al cursor. */
+
+.sheen {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    #6fb4ff24 49%,
+    #a9d4ff33 50%,
+    #6fb4ff1a 52%,
+    transparent 60%
+  );
+
+  transform: translateX(calc(-16% + var(--px) * 70%));
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.photoCaption {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: #c5d9ff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-shadow: 0 1px 8px #010514;
+}
+
+@keyframes aboutTurn {
+  to {
+    --about-angle: 360deg;
+  }
+}
+
+@keyframes aboutMetal {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aboutGlint {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  45%,
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+/* =========================================================
+   TEXTO
+========================================================= */
+
+/* Velo del color del fondo: las líneas pasan
+   por detrás del texto sin restarle lectura. */
+
+.copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18% -1% 0 -1%;
+  pointer-events: none;
+
+  border-radius: 40px;
+  background: var(--veil);
+  filter: blur(26px);
+}
+
+.heading {
+  margin: 0;
+
+  font-size: clamp(46px, 6.6vw, 98px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+
+  background: linear-gradient(
+    110deg,
+    #62c7ff 0%,
+    #2589ff 31%,
+    #587cff 52%,
+    #a45aff 78%,
+    #d079ff 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: aboutMetal 9s ease-in-out infinite;
+}
+
+.lead {
+  max-width: 600px;
+  margin: 26px 0 0;
+  text-wrap: balance;
+
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.55;
+}
+
+.text {
+  max-width: 600px;
+  margin: 16px 0 0;
+
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.principles {
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+
+  border-top: 1px solid var(--line);
+}
+
+.principles li {
+  position: relative;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 18px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+/* Destello que recorre cada línea divisoria. */
+
+.principles li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, var(--glint), transparent);
+  transform: translateX(-100%);
+  animation: aboutGlint 7s ease-in-out infinite;
+}
+
+.principles li:nth-child(2)::after {
+  animation-delay: 0.7s;
+}
+
+.principles li:nth-child(3)::after {
+  animation-delay: 1.4s;
+}
+
+.principles h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.principles p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   CONTACTO
+========================================================= */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px 48px;
+
+  margin-top: clamp(64px, 8vw, 110px);
+  padding: clamp(28px, 4vw, 52px);
+
+  position: relative;
+  border-radius: 18px;
+
+  /* Translúcido para que las líneas terminen dentro. */
+  background: linear-gradient(120deg, #07163ad9, #0b0f2aa6 55%, #1a0d38c7);
+  box-shadow: 0 0 60px #2c4fff2e;
+  scroll-margin-top: 30px;
+}
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from var(--about-angle),
+    #3459c9 0deg,
+    #7a4dff 80deg,
+    #3459c9 160deg,
+    #3a8dff 250deg,
+    #bdf2ff 312deg,
+    #ffffff 322deg,
+    #62cfff 332deg,
+    #3459c9 360deg
+  );
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+
+  animation: aboutTurn 11s linear infinite;
+}
+
+.contactTitle {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.contactText {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.action {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 15px 22px;
+
+  border: 1px solid #8ea8eb59;
+  border-radius: 12px;
+
+  background: #03081799;
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* El botón de WhatsApp lleva una sola línea: se centra
+   para igualar la altura del de correo. */
+
+.primary {
+  align-content: center;
+  justify-items: center;
+  min-width: 170px;
+}
+
+.action small {
+  color: #a8c9ff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.action span {
+  overflow-wrap: anywhere;
+}
+
+.primary {
+  border-color: transparent;
+
+  background:
+    linear-gradient(115deg, #040f30fa, #14062cfa) padding-box,
+    linear-gradient(115deg, #39d5ff, #0878ff 38%, #7437ff 73%, #d29aff)
+      border-box;
+
+  box-shadow:
+    0 0 8px #0878ff59,
+    0 0 22px #7437ff2e;
+}
+
+.action:hover {
+  transform: translateY(-3px);
+  border-color: #83caff;
+}
+
+.primary:hover {
+  border-color: transparent;
+  box-shadow:
+    0 0 16px #0878ff99,
+    0 0 38px #7437ff61;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 70px 0 110px;
+  }
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .copy::before {
+    inset: 6% -20px 0;
+  }
+
+  .principles li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .contactActions {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .photoLogo,
+  .sheen,
+  .ghosts g {
+    transition: none;
+  }
+
+  .photo,
+  .photoLogo {
+    transform: none;
+  }
+
+  .photo::before,
+  .heading,
+  .principles li::after,
+  .contact::before {
+    animation: none;
+  }
+
+  .action {
+    transition: none;
+  }
+
+  .action:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   EDITORIAL
+========================================================= */
+
+:global(html[data-luden-theme="editorial"]) .section {
+  --text: #282832;
+  --muted: #63616b;
+  --accent: #706879;
+  --line: #c9c4c3;
+  --veil: rgba(242, 240, 233, 0.93);
+  --glint: #7b6a88;
+
+  background: #f2f0e9;
+}
+
+:global(html[data-luden-theme="editorial"]) .section::before {
+  display: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .signature {
+  color: #706879;
+}
+
+:global(html[data-luden-theme="editorial"]) .heading,
+:global(html[data-luden-theme="editorial"]) .contactTitle {
+  background: none;
+  color: #282832;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+
+:global(html[data-luden-theme="editorial"]) .stage::before {
+  box-shadow: 0 26px 46px rgba(70, 60, 74, 0.3);
+}
+
+:global(html[data-luden-theme="editorial"]) .photo::before,
+:global(html[data-luden-theme="editorial"]) .photoInner {
+  clip-path: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .photo::before {
+  background: #b9aeb9;
+  animation: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .photoInner {
+  inset: 1px;
+  overflow: hidden;
+  background: #ede6dc;
+}
+
+:global(html[data-luden-theme="editorial"]) .photoEmpty {
+  background:
+    linear-gradient(#b7aca02e 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, #b7aca02e 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse at 50% 42%, #ffffff, transparent 58%),
+    radial-gradient(ellipse at 80% 100%, #c6bacdb3, transparent 60%),
+    linear-gradient(150deg, #faf7f1, #e7e0d5);
+}
+
+:global(html[data-luden-theme="editorial"]) .photoLogo {
+  mix-blend-mode: multiply;
+  filter: grayscale(1) invert(1);
+}
+
+:global(html[data-luden-theme="editorial"]) .sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    #ffffff8c 50%,
+    transparent 60%
+  );
+}
+
+:global(html[data-luden-theme="editorial"]) .ghosts polygon {
+  display: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .ghosts rect {
+  display: inline;
+}
+
+:global(html[data-luden-theme="editorial"]) .photoImage ~ .sheen {
+  opacity: 0.4;
+}
+
+:global(html[data-luden-theme="editorial"]) .ghostFar {
+  stroke: #94869e;
+  stroke-opacity: 0.6;
+}
+
+:global(html[data-luden-theme="editorial"]) .ghostNear {
+  stroke: #b7aca0;
+  stroke-opacity: 0.8;
+}
+
+:global(html[data-luden-theme="editorial"]) .photoCaption {
+  color: #5f5763;
+  text-shadow: none;
+}
+
+/* Sobre la foto real, el pie vuelve a ser claro. */
+
+:global(html[data-luden-theme="editorial"]) .photoCaption.onPhoto {
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(20, 16, 14, 0.75);
+}
+
+:global(html[data-luden-theme="editorial"]) .principles h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+:global(html[data-luden-theme="editorial"]) .contact {
+  border: 1px solid #b9aeb9;
+  border-radius: 0;
+
+  background: linear-gradient(120deg, #faf7f1eb, #f2eee6b8 60%, #e6dee8c7);
+  box-shadow: 0 24px 50px rgba(70, 60, 74, 0.12);
+}
+
+:global(html[data-luden-theme="editorial"]) .contact::before {
+  display: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .action {
+  border-color: #c2bbb3;
+  border-radius: 0;
+
+  background: transparent;
+  color: #2e2a27;
+  box-shadow: none;
+}
+
+:global(html[data-luden-theme="editorial"]) .action small {
+  color: #6b6272;
+}
+
+:global(html[data-luden-theme="editorial"]) .action:hover {
+  border-color: #3f3a36;
+  background: #e8e2d9;
+}
+
+:global(html[data-luden-theme="editorial"]) .primary {
+  border-color: #39333c;
+  background: #39333c;
+  color: #f8f5ef;
+}
+
+:global(html[data-luden-theme="editorial"]) .primary small {
+  color: #d9d0dd;
+}
+
+:global(html[data-luden-theme="editorial"]) .primary:hover {
+  border-color: #62536b;
+  background: #62536b;
+}

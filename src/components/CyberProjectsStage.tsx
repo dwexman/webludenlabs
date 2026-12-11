@@ -17,11 +17,11 @@ export type Project = {
   category: string;
   subtitle: string;
   description: string;
-  year: string;
+  year?: string;
   image: string;
   position?: string;
   tags: string[];
-  /** Versión cuadrada para las tarjetas cyber. */
+  /** Versión para tarjetas pequeñas y tarjetas cyber. */
   cardImage?: string;
   /** Sitio público del proyecto. */
   link?: string;

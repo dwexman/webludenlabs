@@ -477,7 +477,7 @@
     margin-top: -24px;
   }
 
-  .cyberMobileActions > button {
+  .cyberMobileActions > a {
     width: 100%;
     min-height: 52px;
   }
@@ -495,7 +495,7 @@
     margin-top: 30px;
   }
 
-  .editorialActions > button {
+  .editorialActions > a {
     width: 100%;
   }
 

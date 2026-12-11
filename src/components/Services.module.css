@@ -28,7 +28,6 @@
   background: var(--background);
   color: var(--text);
   color-scheme: dark;
-  scroll-margin-top: 90px;
 }
 
 .section,

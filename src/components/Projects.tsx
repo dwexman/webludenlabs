@@ -169,146 +169,248 @@ const featuredProjects: Project[] = [
 ];
 
 // =============================================
-// OTROS PROYECTOS — DATOS PROVISIONALES
+// OTROS PROYECTOS
 // =============================================
 
 const otherProjects: Project[] = [
   {
-    id: "alba",
-    name: "ALBA",
-    category: "Experiencia digital",
-    subtitle: "Tecnología que acompaña.",
+    id: "imperio-web",
+    name: "Imperio Fit Web",
+    category: "Web / Pago en línea",
+    subtitle: "Del interés a la inscripción.",
     description:
-      "Una experiencia interactiva que conecta diseño, movimiento y tecnología centrada en las personas.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1400&q=85",
-    position: "center 35%",
-    tags: ["Software", "Experiencia", "Innovación"],
+      "Sitio de un gimnasio en Barrio Italia donde puedes elegir tu plan y pagarlo en línea.",
+    image: "/images/proyectos/imperio-web-portada.webp",
+    cardImage: "/images/proyectos/imperio-web-tarjeta.webp",
+    tags: ["Web", "Pagos online", "Desarrollo"],
+    link: "https://www.imperiofit.cl/",
+    highlights: [
+      "Planes mensuales con precio y condiciones a la vista.",
+      "Pago con tarjeta de crédito, débito o prepago.",
+      "Renovación para alumnos, sin volver a pagar la matrícula.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/imperio-web-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Imperio Fit",
+      },
+      {
+        src: "/images/proyectos/imperio-web-2.webp",
+        label: "Planes",
+        alt: "Planes mensuales de Imperio Fit con sus precios",
+      },
+      {
+        src: "/images/proyectos/imperio-web-3.webp",
+        label: "Renovación",
+        alt: "Página para renovar el plan de Imperio Fit",
+      },
+    ],
   },
   {
-    id: "rebound-rise",
-    name: "Rebound & Rise",
-    category: "Web / Comunidad",
-    subtitle: "Historias que impulsan.",
+    id: "pasmanik",
+    name: "Dermatología Pasmanik",
+    category: "Landing / Agenda online",
+    subtitle: "Tu hora, en pocos pasos.",
     description:
-      "Una experiencia digital para conectar personas, experiencias y nuevas oportunidades.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=85",
-    tags: ["Web", "Comunidad", "Contenido"],
+      "Landing para una clínica dermatológica del centro de Santiago, con reserva de horas en línea.",
+    image: "/images/proyectos/pasmanik-portada.webp",
+    cardImage: "/images/proyectos/pasmanik-tarjeta.webp",
+    tags: ["Landing", "Agenda online", "Salud"],
+    link: "https://dermatologiapasmanik.cl/",
+    highlights: [
+      "Agenda online para elegir servicio, fecha y hora.",
+      "Tratamientos y cirugías explicados de forma simple.",
+      "Teléfono, WhatsApp y reserva siempre visibles.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/pasmanik-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Dermatología Pasmanik",
+      },
+      {
+        src: "/images/proyectos/pasmanik-2.webp",
+        label: "Tratamientos",
+        alt: "Listado de tratamientos dermatológicos",
+      },
+      {
+        src: "/images/proyectos/pasmanik-3.webp",
+        label: "Agenda",
+        alt: "Sistema de reserva de horas en línea",
+      },
+    ],
   },
   {
-    id: "nebula",
-    name: "Nébula",
-    category: "Identidad digital",
-    subtitle: "Nuevas perspectivas.",
-    description: "Concepto de identidad digital de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=720&q=80",
-    tags: ["Branding", "Digital"],
-  },
-  {
-    id: "aura",
-    name: "Aura",
-    category: "Plataforma",
-    subtitle: "Diseño que conecta.",
-    description: "Plataforma de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=720&q=80",
-    tags: ["Plataforma", "UX/UI"],
-  },
-  {
-    id: "vortice",
-    name: "Vórtice",
-    category: "Producto digital",
-    subtitle: "Ideas en evolución.",
+    id: "carolina-fernandez",
+    name: "Carolina Fernández",
+    category: "Portafolio",
+    subtitle: "El maquillaje detrás de la pantalla.",
     description:
-      "Exploración visual de un producto digital ficticio.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=720&q=80",
-    tags: ["Producto", "Diseño"],
+      "Portafolio de una maquilladora de cine, series y publicidad, con sus trabajos en primer plano.",
+    image: "/images/proyectos/carolina-fernandez-portada.webp",
+    cardImage: "/images/proyectos/carolina-fernandez-tarjeta.webp",
+    tags: ["Portafolio", "Cine y series", "Web"],
+    link: "https://carolinafernandez.cl/",
+    highlights: [
+      "Trabajos separados en comerciales, películas y series, y editorial.",
+      "Videos que se abren sin salir del sitio.",
+      "Currículum completo y contacto directo.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/carolina-fernandez-1.webp",
+        label: "Comerciales",
+        alt: "Galería de comerciales del portafolio de Carolina Fernández",
+      },
+      {
+        src: "/images/proyectos/carolina-fernandez-2.webp",
+        label: "Películas y series",
+        alt: "Galería de películas y series del portafolio",
+      },
+      {
+        src: "/images/proyectos/carolina-fernandez-3.webp",
+        label: "Editorial",
+        alt: "Galería de belleza y editorial del portafolio",
+      },
+    ],
   },
   {
-    id: "kaizen",
-    name: "Kaizen",
-    category: "Comunidad",
-    subtitle: "Siempre hacia adelante.",
-    description: "Concepto de comunidad digital.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=720&q=80",
-    tags: ["Web", "Comunidad"],
-  },
-  {
-    id: "origen",
-    name: "Origen",
-    category: "Identidad de marca",
-    subtitle: "De la idea al mundo.",
-    description: "Concepto de identidad visual de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=720&q=80",
-    tags: ["Marca", "Identidad"],
-  },
-  {
-    id: "pulso",
-    name: "Pulso",
-    category: "Contenido",
-    subtitle: "Conexiones reales.",
-    description: "Concepto de contenido digital de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=720&q=80",
-    tags: ["Contenido", "Digital"],
-  },
-  {
-    id: "prisma",
-    name: "Prisma",
-    category: "Dirección creativa",
-    subtitle: "Nuevos enfoques.",
-    description: "Exploración de dirección creativa.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=720&q=80",
-    tags: ["Dirección", "Creatividad"],
-  },
-  {
-    id: "atlas",
-    name: "Atlas",
-    category: "Web",
-    subtitle: "Nuevas rutas.",
-    description: "Sitio conceptual de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=720&q=80",
-    tags: ["Web", "Desarrollo"],
-  },
-  {
-    id: "nexo",
-    name: "Nexo",
-    category: "Plataforma",
-    subtitle: "Conectar ideas.",
-    description: "Plataforma conceptual de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=720&q=80",
-    tags: ["Plataforma", "UX"],
-  },
-  {
-    id: "orbita",
-    name: "Órbita",
-    category: "Contenido",
-    subtitle: "Más allá de lo habitual.",
+    id: "mercedes-errazuriz",
+    name: "Mercedes Errázuriz",
+    category: "Portafolio",
+    subtitle: "Cada rostro, una historia.",
     description:
-      "Proyecto de contenido digital de demostración.",
-    year: "2026",
-    image:
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=720&q=80",
-    tags: ["Contenido", "Digital"],
+      "Portafolio de una maquilladora profesional, con una sección propia para su estudio.",
+    image: "/images/proyectos/mercedes-errazuriz-portada.webp",
+    cardImage: "/images/proyectos/mercedes-errazuriz-tarjeta.webp",
+    tags: ["Portafolio", "Maquillaje", "Web"],
+    link: "https://mercedeserrazuriz.cl/",
+    highlights: [
+      "Galerías de fotos y videos de sus trabajos.",
+      "Espacio propio para Studio M, con sus servicios.",
+      "Contacto por WhatsApp, correo y redes.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/mercedes-errazuriz-1.webp",
+        label: "Trabajo personal",
+        alt: "Galería de trabajos personales de Mercedes Errázuriz",
+      },
+      {
+        src: "/images/proyectos/mercedes-errazuriz-2.webp",
+        label: "Studio M",
+        alt: "Portada de Studio M",
+      },
+      {
+        src: "/images/proyectos/mercedes-errazuriz-3.webp",
+        label: "Sobre ella",
+        alt: "Página de presentación de Mercedes Errázuriz",
+      },
+    ],
+  },
+  {
+    id: "lago-elizalde",
+    name: "Vista Lago Elizalde",
+    category: "Web / Proyecto inmobiliario",
+    subtitle: "La Patagonia, parcela a parcela.",
+    description:
+      "Sitio para un loteo en la Región de Aysén, que muestra el lugar, el proyecto y cómo llegar.",
+    image: "/images/proyectos/lago-elizalde-portada.webp",
+    cardImage: "/images/proyectos/lago-elizalde-tarjeta.webp",
+    tags: ["Web", "Inmobiliario", "Bilingüe"],
+    link: "https://vistalagoelizalde.cl/",
+    highlights: [
+      "Ubicación, distancias y mapa del loteo.",
+      "Parque de conservación, club ecuestre y atractivos de la zona.",
+      "Versión en español e inglés.",
+      "Formulario para pedir más información.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/lago-elizalde-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Vista Lago Elizalde",
+      },
+      {
+        src: "/images/proyectos/lago-elizalde-2.webp",
+        label: "Parque",
+        alt: "Sección del parque de conservación",
+      },
+      {
+        src: "/images/proyectos/lago-elizalde-3.webp",
+        label: "Ubicación",
+        alt: "Ubicación y mapa del proyecto",
+      },
+    ],
+  },
+  {
+    id: "easy-germany-now",
+    name: "Easy Germany Now",
+    category: "Web internacional",
+    subtitle: "Alemania, paso a paso.",
+    description:
+      "Sitio de una asesoría migratoria en Berlín, para personas que quieren vivir, estudiar o trabajar en Alemania.",
+    image: "/images/proyectos/easy-germany-now-portada.webp",
+    cardImage: "/images/proyectos/easy-germany-now-tarjeta.webp",
+    tags: ["Web", "Internacional", "Multiidioma"],
+    link: "https://easygermanynow.com/",
+    highlights: [
+      "Disponible en español, inglés, portugués y alemán.",
+      "Visas y trámites ordenados para encontrar el propio caso.",
+      "Contacto directo con un asesor por WhatsApp.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/easy-germany-now-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Easy Germany Now",
+      },
+      {
+        src: "/images/proyectos/easy-germany-now-2.webp",
+        label: "Visas",
+        alt: "Tipos de visas y permisos de residencia",
+      },
+      {
+        src: "/images/proyectos/easy-germany-now-3.webp",
+        label: "En inglés",
+        alt: "Versión en inglés del sitio",
+      },
+    ],
+  },
+  {
+    id: "sistemgraf-web",
+    name: "Sistemgraf Web",
+    category: "Sitio web corporativo",
+    subtitle: "Datos que se entienden.",
+    description:
+      "Sitio corporativo de una consultora de recursos humanos y análisis de datos, conectado a su propia plataforma.",
+    image: "/images/proyectos/sistemgraf-web-portada.webp",
+    cardImage: "/images/proyectos/sistemgraf-web-tarjeta.webp",
+    tags: ["Web", "Corporativo", "Desarrollo"],
+    link: "https://sistemgraf.cl/",
+    highlights: [
+      "Servicios ordenados por categoría.",
+      "Servicios, equipo y blog se actualizan desde su intranet.",
+      "Fondos animados y formulario de contacto.",
+    ],
+    gallery: [
+      {
+        src: "/images/proyectos/sistemgraf-web-1.webp",
+        label: "Inicio",
+        alt: "Portada del sitio de Sistemgraf",
+      },
+      {
+        src: "/images/proyectos/sistemgraf-web-2.webp",
+        label: "Servicios",
+        alt: "Servicios de Sistemgraf por categoría",
+      },
+      {
+        src: "/images/proyectos/sistemgraf-web-3.webp",
+        label: "Contacto",
+        alt: "Formulario de contacto de Sistemgraf",
+      },
+    ],
   },
 ];
 
@@ -928,7 +1030,10 @@ export default function Projects() {
                   <button
                     type="button"
                     className={styles.miniCard}
-                    style={imageStyle(project)}
+                    style={imageStyle({
+                      ...project,
+                      image: project.cardImage ?? project.image,
+                    })}
                     key={project.id}
                     onClick={() => openProject(project)}
                     aria-label={`Ver proyecto ${project.name}`}
@@ -1054,7 +1159,10 @@ export default function Projects() {
               <div className={styles.modalContent}>
                 <span className={styles.modalEyebrow}>
                   {selectedProject.gallery
-                    ? `${selectedProject.category.toUpperCase()} / ${selectedProject.year}`
+                    ? [selectedProject.category, selectedProject.year]
+                        .filter(Boolean)
+                        .join(" / ")
+                        .toUpperCase()
                     : "LUDEN LABS / PROYECTO DE EJEMPLO"}
                 </span>
 
